@@ -1,0 +1,47 @@
+.resumen-panel {
+  background: #1a1a2e; border-radius: 16px; padding: 1.5rem; color: #fff;
+  position: sticky; top: 80px;
+}
+.resumen-titulo {
+  font-size: .95rem; font-weight: 700; margin-bottom: 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.live-badge {
+  font-size: .62rem; background: rgba(0,212,170,.2); color: #00d4aa;
+  padding: 3px 10px; border-radius: 20px; font-family: monospace; letter-spacing: 1px;
+}
+
+.equipo-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0,212,170,.1); border: 1px solid #00d4aa;
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 1rem;
+}
+.eq-emoji { font-size: 1.8rem; }
+.eq-nombre { color: #00d4aa; font-weight: 700; font-size: .92rem; margin: 0; }
+.eq-detalle { color: rgba(255,255,255,.5); font-size: .72rem; margin: 0; }
+
+.resumen-fila {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.resumen-fila:last-of-type { border-bottom: none; }
+.res-key { font-size: .67rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.35); }
+.res-val { font-size: .88rem; font-weight: 500; color: #fff; font-family: monospace; }
+.res-obs { font-family: 'Sora', sans-serif; font-size: .8rem; color: rgba(255,255,255,.7); }
+
+.resumen-vacio { text-align: center; padding: 2rem 1rem; color: rgba(255,255,255,.3); }
+.vacio-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+.resumen-vacio p { font-size: .83rem; }
+.resumen-vacio small { font-size: .65rem; font-family: monospace; color: rgba(255,255,255,.15); }
+
+.historial-titulo {
+  font-size: .68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,.3); margin: 1rem 0 .5rem;
+}
+.historial-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.hist-icon { font-size: 1.3rem; }
+.hist-nombre { font-size: .82rem; font-weight: 600; margin: 0; }
+.hist-det { font-size: .7rem; color: rgba(255,255,255,.4); margin: 0; }

@@ -1,0 +1,49 @@
+.equipo-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid #e5e7eb;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.equipo-card:hover { border-color: #00d4aa; transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,212,170,.15); }
+.equipo-card.seleccionado { border-color: #00d4aa; box-shadow: 0 0 0 3px rgba(0,212,170,.25); }
+.equipo-card.no-disponible { opacity: .6; }
+.equipo-card.no-disponible:hover { transform: none; box-shadow: none; border-color: #e5e7eb; }
+
+.card-imagen {
+  height: 120px;
+  background: linear-gradient(135deg,#f8f9ff,#eef0f8);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.equipo-emoji { font-size: 3.5rem; }
+
+.dot {
+  position: absolute; top: 10px; right: 10px;
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff;
+}
+.dot-verde  { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+.dot-gris   { background: #9ca3af; }
+
+.card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card-nombre { font-size: .9rem; font-weight: 700; margin: 0; color: #1a1a2e; }
+.card-tipo   { font-size: .75rem; color: #6b7280; margin: 0; }
+.card-marca  { font-size: .75rem; color: #7c3aed; margin: 0; }
+
+.badge-estado {
+  display: inline-block; font-size: .68rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px; width: fit-content;
+}
+.badge-disponible   { background: rgba(16,185,129,.1); color: #10b981; }
+.badge-nodisponible { background: rgba(156,163,175,.15); color: #9ca3af; }
+
+.btn-solicitar {
+  margin-top: auto; padding: 9px; width: 100%;
+  background: #1a1a2e; color: #fff; border: none; border-radius: 8px;
+  font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.btn-solicitar:hover:not(:disabled) { background: #00d4aa; color: #1a1a2e; }
+.btn-solicitar:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }

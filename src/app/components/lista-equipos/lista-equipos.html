@@ -1,0 +1,18 @@
+<div class="lista-equipos-wrapper">
+
+  <!-- Contador de disponibles -->
+  <div class="contador-banner">
+    <span>Equipos disponibles: <strong>{{ totalDisponibles }}</strong></span>
+  </div>
+
+  <!-- *ngFor para iterar equipos -->
+  <div class="equipos-grid">
+    <app-equipo-card
+      *ngFor="let equipo of equipos"
+      [equipo]="equipo"
+      [seleccionado]="equipoActivo?.id === equipo.id"
+      (solicitar)="onSolicitar($event)">
+    </app-equipo-card>
+  </div>
+
+</div>

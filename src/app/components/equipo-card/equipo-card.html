@@ -1,0 +1,25 @@
+<div class="equipo-card" [class.seleccionado]="seleccionado" [class.no-disponible]="!equipo.disponible">
+
+  <div class="card-imagen">
+    <span class="equipo-emoji">{{ equipo.imagen }}</span>
+    <span class="dot" [class.dot-verde]="equipo.disponible" [class.dot-gris]="!equipo.disponible"></span>
+  </div>
+
+  <div class="card-body">
+    <h5 class="card-nombre">{{ equipo.nombre }}</h5>
+    <p class="card-tipo">{{ equipo.tipo }}</p>
+    <p class="card-marca"><strong>{{ equipo.marca }}</strong></p>
+
+    <span class="badge-estado" [class.badge-disponible]="equipo.disponible" [class.badge-nodisponible]="!equipo.disponible">
+      {{ equipo.disponible ? ' Disponible' : ' No disponible' }}
+    </span>
+
+    <button
+      class="btn-solicitar"
+      [disabled]="!equipo.disponible"
+      (click)="onSolicitar()">
+      {{ equipo.disponible ? ' Solicitar' : ' No disponible' }}
+    </button>
+  </div>
+
+</div>

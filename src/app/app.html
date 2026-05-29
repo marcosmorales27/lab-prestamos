@@ -1,0 +1,53 @@
+<!-- Navbar -->
+<nav class="app-nav">
+  <div class="nav-brand">
+    <span class="brand-accent">Laboratorio</span>TEC
+  </div>
+  <div class="nav-center">
+    <!-- Interpolación -->
+    {{ titulo }}
+  </div>
+</nav>
+
+<!-- Layout principal -->
+<div class="app-layout">
+
+  <!-- Columna izquierda -->
+  <div class="col-main">
+
+    <!-- Sección: lista de equipos -->
+    <section class="seccion">
+      <div class="seccion-label">
+        <span class="badge-comp">lista-equipos</span>
+        Equipos del laboratorio
+      </div>
+      <!-- @Output equipoSeleccionado -->
+      <app-lista-equipos
+        (equipoSeleccionado)="onEquipoSeleccionado($event)">
+      </app-lista-equipos>
+    </section>
+
+    <!-- formulario de préstamo -->
+    <section class="seccion">
+      <div class="seccion-label">
+        <span class="badge-comp">prestamo-form</span>
+        Registrar préstamo
+      </div>
+      <!-- @Input equipo -->
+      <app-prestamo-form
+        [equipo]="equipoSeleccionado">
+      </app-prestamo-form>
+    </section>
+
+  </div>
+
+  <!-- resumen reactivo -->
+  <div class="col-aside">
+    <div class="seccion-label">
+      <span class="badge-comp">resumen-prestamo</span>
+      Resumen
+    </div>
+    <app-resumen-prestamo></app-resumen-prestamo>
+  </div>
+
+</div>

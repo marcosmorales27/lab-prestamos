@@ -1,0 +1,50 @@
+<div class="resumen-panel">
+
+  <h3 class="resumen-titulo">Resumen de prestamos</h3>
+
+  <!-- async para suscripción automática al Observable -->
+  <ng-container *ngIf="prestamo$ | async as prestamo; else vacio">
+
+    <div class="equipo-badge">
+      <span class="eq-emoji">{{ prestamo.equipo.imagen }}</span>
+      <div>
+        <p class="eq-nombre">{{ prestamo.equipo.nombre }}</p><p class="eq-detalle">{{ prestamo.equipo.marca }} · {{ prestamo.equipo.tipo }}</p>
+      </div>
+    </div>
+
+    <div class="resumen-fila">
+      <span class="res-key"> Estudiante</span><span class="res-val">{{ prestamo.nombreEstudiante }}</span>
+    </div>
+    <div class="resumen-fila">
+      <span class="res-key"> Carrera</span><span class="res-val">{{ prestamo.carrera }}</span>
+    </div>
+    <div class="resumen-fila">
+      <span class="res-key"> Fecha</span><span class="res-val">{{ prestamo.fecha }}</span>
+    </div>
+    <div class="resumen-fila">
+      <span class="res-key"> Hora</span><span class="res-val">{{ prestamo.hora }}</span>
+    </div>
+    <div class="resumen-fila" *ngIf="prestamo.observaciones">
+      <span class="res-key"> Observaciones</span><span class="res-val res-obs">{{ prestamo.observaciones }}</span>
+    </div>
+  </ng-container>
+
+  <ng-template #vacio>
+    <div class="resumen-vacio">
+      <p>Registra un préstamo para ver el resumen</p>
+    </div>
+  </ng-template>
+
+  <!-- Historial con AsyncPipe -->
+  <ng-container *ngIf="(historial$ | async)?.length">
+    <div class="historial-titulo">Historial</div>
+    <div class="historial-item" *ngFor="let p of historial$ | async">
+      <span class="hist-icon">{{ p.equipo.imagen }}</span>
+      <div class="hist-data">
+        <p class="hist-nombre">{{ p.nombreEstudiante }}</p>
+        <p class="hist-det">{{ p.equipo.nombre }} · {{ p.carrera }}</p>
+      </div>
+    </div>
+  </ng-container>
+
+</div>

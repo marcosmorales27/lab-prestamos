@@ -1,0 +1,116 @@
+<div class="form-panel">
+
+  <h3 class="form-titulo">
+    Formulario de préstamo
+    <span class="comp-label">prestamo-form</span>
+  </h3>
+
+  <!-- Interpolación {{ }} -->
+  <div class="equipo-banner" *ngIf="equipo; else sinEquipo">
+    <span class="eq-emoji">{{ equipo.imagen }}</span>
+    <div>
+      <p class="eq-nombre">{{ equipo.nombre }}</p>
+      <p class="eq-detalle">{{ equipo.marca }} · {{ equipo.tipo }}</p>
+    </div>
+  </div>
+  <ng-template #sinEquipo>
+    <div class="sin-equipo-aviso">Selecciona un equipo de la lista para continuar</div>
+  </ng-template>
+
+  <div class="alerta-exito" *ngIf="registroExitoso">
+    Préstamo registrado exitosamente
+  </div>
+
+  <!-- (ngSubmit) Event Binding -->
+  <form (ngSubmit)="onRegistrar()" #f="ngForm" *ngIf="!registroExitoso">
+
+    <!-- [(ngModel)] Two-way Data Binding -->
+    <div class="form-group">
+      <label class="form-label">Nombre del estudiante</label>
+      <input
+        type="text"
+        class="form-control-custom"
+        [class.campo-invalido]="nombreEstudiante.length > 0 && !nombreValido"
+        [class.campo-valido]="nombreValido"
+        [(ngModel)]="nombreEstudiante"
+        name="nombre">
+      <div class="msg-error" *ngIf="nombreEstudiante.length > 0 && !nombreValido">
+         El nombre debe tener al menos 3 caracteres
+      </div>
+      <div class="msg-ok" *ngIf="nombreValido">Nombre correcto</div>
+    </div>
+
+    <!-- Carrera — [(ngModel)] -->
+    <div class="form-group">
+      <label class="form-label">Carrera</label>
+      <select
+        class="form-control-custom"
+        [class.campo-invalido]="carrera === '' && f.submitted"
+        [class.campo-valido]="carreraValida"
+        [(ngModel)]="carrera"
+        name="carrera">
+        <option value="">— Selecciona tu carrera —</option>
+        <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+      </select>
+      <div class="msg-error" *ngIf="!carreraValida && f.submitted">La carrera es necesaria</div>
+    </div>
+
+    <div class="form-row">
+      <!-- Fecha — [(ngModel)] -->
+      <div class="form-group">
+        <label class="form-label">Fecha</label>
+        <input
+          type="date"
+          class="form-control-custom"
+          [class.campo-valido]="fechaValida"
+          [(ngModel)]="fecha"
+          name="fecha">
+        <div class="msg-error" *ngIf="!fechaValida && f.submitted"> La fecha es necesaria</div>
+      </div>
+
+      <!-- Hora — [(ngModel)] -->
+      <div class="form-group">
+        <label class="form-label">Hora</label>
+        <input
+          type="time"
+          class="form-control-custom"
+          [class.campo-valido]="horaValida"
+          [(ngModel)]="hora"
+          name="hora">
+        <div class="msg-error" *ngIf="!horaValida && f.submitted"> La hora es necesaria</div>
+      </div>
+    </div>
+
+    <!-- [(ngModel)] -->
+    <div class="form-group">
+      <label class="form-label">Observaciones</label>
+      <textarea
+        class="form-control-custom"
+        rows="3"
+        [(ngModel)]="observaciones"
+        name="observaciones"
+        placeholder="Propósito del préstamo, duración">
+      </textarea>
+    </div>
+
+    <!-- Property Binding -->
+    <button
+      type="submit"
+      class="btn-registrar"
+      [disabled]="!formularioValido">
+      Registrar préstamo
+    </button>
+
+    <!-- limpiar -->
+    <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">
+      Limpiar formulario
+    </button>
+
+  </form>
+
+  <!-- botón registro exitoso -->
+  <button class="btn-limpiar" *ngIf="registroExitoso" (click)="limpiarFormulario()">
+    Nuevo préstamo
+  </button>
+
+</div>
